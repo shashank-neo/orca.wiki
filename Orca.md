@@ -1,5 +1,3 @@
-Welcome to the orca wiki!
-
 # Introduction
 
 # Installation
