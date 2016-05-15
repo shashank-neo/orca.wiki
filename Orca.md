@@ -5,7 +5,7 @@ Orca is a scalable and distributed commandline tool to do performance testing wr
 
 There are two options to use orca:
 ### Use binary
-To install download the latest version of Orca from release section. Untar it. After expanding the tar you can find a orca.sh file. Orca runs in three different modes:
+To install download the latest version of Orca from release section. Unt it. After expanding the tar you can find a orca.sh file. Orca runs in three different modes:
  1. standalone 
     To start orca in stanalone you don't need any further action, just run the command:
 
@@ -27,8 +27,8 @@ To install download the latest version of Orca from release section. Untar it. A
     sh orca.sh -mo slave 
     Once you run it you should see a console with "Orca>>". Your orca has started.
 ### Build
- 1. Clone the repo.
- 2. Install Java 8+, maven 3+
- 3. run mvn clean package (it will build your jar and the compressed files. You can use any of it.)
+    1. Clone the repo.
+    2. Install Java 8+, maven 3+
+    3. run mvn clean package (it will build your jar and the compressed files. You can use any of it.)
 
 ## Operation Modes
