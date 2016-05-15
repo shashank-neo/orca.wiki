@@ -1,7 +1,7 @@
-# Introduction
+## Introduction
 
-# Installation
+## Installation
 
-# Operation Modes
+## Operation Modes
 
-# Commands and Options
+## Commands and Options
