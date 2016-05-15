@@ -4,4 +4,3 @@
 
 ## Operation Modes
 
-## Commands and Options
