@@ -5,17 +5,21 @@ Orca is a scalable and distributed commandline tool to do performance testing wr
 There are two options to use orca:
 
 ### Use binary
-To install download the latest version of Orca from release section. Unt it. After expanding the tar you
-can find a orca.sh file. Orca runs in three different modes:
+    To install download the latest version of Orca from release section. Unt it. After expanding the tar you
+    can find a orca.sh file. Orca runs in three different modes:
 
 * **standalone**
-To start orca in stanalone you don't need any further action, just run the command:
+***
 
-sh orca.sh -mo standalone
+    To start orca in stanalone you don't need any further action, just run the command:
 
-Once you run it you should see a console with "Orca>>". Your orca has started.
+    sh orca.sh -mo standalone
 
-* **master**  
+    Once you run it you should see a console with "Orca>>". Your orca has started.
+
+* **master**
+***
+  
 
 To start orca in master mode you need to first open application.conf file. Once you open it you need to 
 change the ip from 127.0.0.1 to your machine IP(accessible over network). Then run the following command:
