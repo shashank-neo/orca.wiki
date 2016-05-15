@@ -27,8 +27,8 @@ To install download the latest version of Orca from release section. Unt it. Aft
     sh orca.sh -mo slave 
     Once you run it you should see a console with "Orca>>". Your orca has started.
 ### Build
-    1. Clone the repo.
-    2. Install Java 8+, maven 3+
-    3. run mvn clean package (it will build your jar and the compressed files. You can use any of it.)
+    * Clone the repo.
+    * Install Java 8+, maven 3+
+    * run mvn clean package (it will build your jar and the compressed files. You can use any of it.)
 
 ## Operation Modes
