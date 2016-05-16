@@ -4,7 +4,8 @@ Orca is a scalable and distributed commandline tool to do performance testing wr
 ## Installation
 There are two options to use orca:
 
-### Use binary
+### Use binary  
+    
     To install download the latest version of Orca from release section. Unt it. After expanding the tar you
     can find a orca.sh file. Orca runs in three different modes:
 
