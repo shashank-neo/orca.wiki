@@ -119,35 +119,36 @@ There are two options to use orca:
                                 request data.  
        * --cookie | -CO           Http cookie to send eg: -CO '{"name": "test-cookie", "value": "test-value",
                                 "domain": "orca.com", "path": "/"}'  
-     * --stop | -st
+     * --stop | -st  
        Using this command you can stop the current running performance job.
 
-     * --pause | -p 
-       Using this ommand you can pause current running performance job.
+     * --pause | -p   
+       Using this command you can pause current running performance job.  
 
-     * --resume | -re
-       Using this command you can resume currently paused performance job.
+     * --resume | -re  
+       Using this command you can resume currently paused performance job.  
 
-     * --exit | -e 
-     	Using this command you can exit the orca console.
+     * --exit | -e   
+     	Using this command you can exit the orca console.  
 
-     * --clusterDetails| -cd
-        Using this command, you can see the cluster details like number of nodes in cluster, is cluster busy or free etc.
+     * --clusterDetails| -cd  
+        Using this command, you can see the cluster details like number of nodes in cluster, is cluster busy or
+        free etc.  
 
     **Slave Commands:**
-     * --connect | -cn
-       Using this command you can connect to master node. Below are the options required for this command:
+     * --connect | -cn  
+       Using this command you can connect to master node. Below are the options required for this command:  
 
-       --masterHost | -MH       Master host to connect to.
-       --masterPort | -MP       Master port to connect to.
+       --masterHost | -MH       Master host to connect to.  
+       --masterPort | -MP       Master port to connect to.  
 
-     * --disconnect | -dcn
-       Using this command you can disconnect the node from the master/cluster.
+     * --disconnect | -dcn  
+       Using this command you can disconnect the node from the master/cluster.  
 
-     * --exit | -e
-       Using this command you can exit the orca console.
+     * --exit | -e  
+       Using this command you can exit the orca console.  
 
-## Dynamic Data:
+## Dynamic Data:  
 
 Orca has inbuilt support to generate dynamic request data. It uses mustache template to do it. for eg:  
 
