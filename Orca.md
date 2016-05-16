@@ -8,8 +8,7 @@ There are two options to use orca:
     To install download the latest version of Orca from release section. Unt it. After expanding the tar you
     can find a orca.sh file. Orca runs in three different modes:
 
-* **standalone**
-***
+* **standalone**  
 
     To start orca in stanalone you don't need any further action, just run the command:
 
@@ -17,10 +16,8 @@ There are two options to use orca:
 
     Once you run it you should see a console with "Orca>>". Your orca has started.
 
-* **master**
-***
+* **master**  
   
-
 To start orca in master mode you need to first open application.conf file. Once you open it you need to 
 change the ip from 127.0.0.1 to your machine IP(accessible over network). Then run the following command:
     
