@@ -43,86 +43,106 @@ There are two options to use orca:
 * run mvn clean package (it will build your jar and the compressed files. You can use any of it.)
 
 ## Operation Modes and commands supported
-*  Standalone :
-   Standalone mode is the simplest mode in which you can run Orca. You can start orca using following command in standalone.
-   ./orca.sh -mo standalone
-   Once you are on Orca console you can type --help | -h to see what all commands are supported.
+*  **Standalone :**  
+
+   Standalone mode is the simplest mode in which you can run Orca. You can start orca using following command
+   in standalone.
+   `./orca.sh -mo standalone`  
+   Once you are on Orca console you can type  
+   `--help | -h to see what all commands are supported.`
 
    Commands:
-     --start | -s 
+     * --start | -s  
+       Using this command you can submit a performance job. Below are the options that are supported by this
+       command:
+
+       * --url | -U               Url to make http requests eg: http://localhost:8080/index.html.  
+       * --durationMode | -DM     You can run a job eitehr for a given number of iterations or for number of
+                                seconds, for repeat mode set false value, for duration mode set true.  
+       * --repeats | -R           Number of hits you want to make during performance test.  
+       * --concurrency | -C       Number of parallel connections  
+       * --method | -M            Http method possible values are GET, POST, PUT, DELETE, HEAD, OPTIONS  
+       * --header | -H            Http header to send, you can have multiple headers eg -H 'Content-
+                                Type:application/json'  
+       * --data | -D              Static request data to send.  
+       * --template | -TF         Mustache template file path, which serves as data template to create dynamic
+                                request data.  
+       * --dataFile | -DF         Json datafile which has data to fill the data template and generate final
+                                request data.  
+       * --cookie | -CO           Http cookie to send eg: -CO '{"name": "test-cookie", "value": "test-value",
+                                "domain": "orca.com", "path": "/"}'  
+     * --stop | -st  
+       Using this command you can stop the current running performance job.  
+
+     * --pause | -p  
+       Using this command you can pause current running performance job.  
+
+     * --resume | -re  
+       Using this command you can resume currently paused performance job.  
+
+     * --exit | -e  
+     	Using this command you can exit the orca console.  
+
+*  **Cluster Mode:**  
+   Orca can run in cluster mode. In cluster mode one of the node is master and all other nodes connect to 
+   master as slaves. Performance jobs are submitted to master, master sends job to all the slaves and all the
+   nodes then run the job. When nodes are done generating load, they send all the metrics to master and then
+   master generates a combined report. So to run orca in cluster node first start master on one node using
+   following command (You might have to change config, please refer installation section before running 
+   following command):  
+
+   `./orca.sh -mo master -ho [machine ip] ` 
+
+   After starting master, start the slaves using following commands:  
+
+   `./orca.sh -mo slave. `  
+
+   Once both are started you can type  
+   ` --help | -h on orca console to see supported commands. `  
+
+   **Master Commands:**
+     * --start | -s 
        Using this command you can submit a performance job. Below are the options that are supported by this command:
 
-       --url | -U               Url to make http requests eg: http://localhost:8080/index.html.
-       --durationMode | -DM     You can run a job eitehr for a given number of iterations or for number of seconds, for repeat mode set false value, for duration mode set true.
-       --repeats | -R           Number of hits you want to make during performance test.
-       --concurrency | -C       Number of parallel connections
-       --method | -M            Http method possible values are GET, POST, PUT, DELETE, HEAD, OPTIONS
-       --header | -H            Http header to send, you can have multiple headers eg -H 'Content-Type:application/json'
-       --data | -D              Static request data to send.
-       --template | -TF         Mustache template file path, which serves as data template to create dynamic request data.
-       --dataFile | -DF         Json datafile which has data to fill the data template and generate final request data.
-       --cookie | -CO           Http cookie to send eg: -CO '{"name": "test-cookie", "value": "test-value", "domain": "orca.com", "path": "/"}'
-     --stop | -st
+       * --url | -U               Url to make http requests eg: http://localhost:8080/index.html.  
+       * --durationMode | -DM     You can run a job eitehr for a given number of iterations or for number of
+                                seconds, for repeat mode set false value, for duration mode set true.  
+       * --repeats | -R           Number of hits you want to make during performance test.  
+       * --concurrency | -C       Number of parallel connections  
+       * --method | -M            Http method possible values are GET, POST, PUT, DELETE, HEAD, OPTIONS  
+       * --header | -H            Http header to send, you can have multiple headers eg -H 'Content-
+                                Type:application/json'  
+       * --data | -D              Static request data to send.  
+       * --template | -TF         Mustache template file path, which serves as data template to create dynamic
+                                request data.  
+       * --dataFile | -DF         Json datafile which has data to fill the data template and generate final
+                                request data.  
+       * --cookie | -CO           Http cookie to send eg: -CO '{"name": "test-cookie", "value": "test-value",
+                                "domain": "orca.com", "path": "/"}'  
+     * --stop | -st
        Using this command you can stop the current running performance job.
 
-     --pause | -p 
+     * --pause | -p 
        Using this ommand you can pause current running performance job.
 
-     --resume | -re
+     * --resume | -re
        Using this command you can resume currently paused performance job.
 
-     --exit | -e 
+     * --exit | -e 
      	Using this command you can exit the orca console.
 
-*  Cluster Mode:
-   Orca can run in cluster mode. In cluster mode one of the node is master and all other nodes connect to master as slaves. Performance jobs are submitted to master, master sends job to all the slaves and all the nodes then run the job. When nodes are done generating load, they send all the metrics to master and then master generates a combined report. So to run orca in cluster node first start master on one node using following command (You might have to change config, please refer installation section before running following command):
-
-   ./orca.sh -mo master -ho [machine ip]
-
-   After starting master, start the slaves using following commands:
-
-   ./orca.sh -mo slave.
-
-   Once both are started you can type --help | -h on orca console to see supported commands.
-
-   Master Commands:
-     --start | -s 
-       Using this command you can submit a performance job. Below are the options that are supported by this command:
-
-       --url | -U               Url to make http requests eg: http://localhost:8080/index.html.
-       --durationMode | -DM     You can run a job eitehr for a given number of iterations or for number of seconds, for repeat mode set false value, for duration mode set true.
-       --repeats | -R           Number of hits you want to make during performance test.
-       --concurrency | -C       Number of parallel connections
-       --method | -M            Http method possible values are GET, POST, PUT, DELETE, HEAD, OPTIONS
-       --header | -H            Http header to send, you can have multiple headers eg -H 'Content-Type:application/json'
-       --data | -D              Static request data to send.
-       --template | -TF         Mustache template file path, which serves as data template to create dynamic request data.
-       --dataFile | -DF         Json datafile which has data to fill the data template and generate final request data.
-       --cookie | -CO           Http cookie to send eg: -CO '{"name": "test-cookie", "value": "test-value", "domain": "orca.com", "path": "/"}'
-     --stop | -st
-       Using this command you can stop the current running performance job.
-
-     --pause | -p 
-       Using this ommand you can pause current running performance job.
-
-     --resume | -re
-       Using this command you can resume currently paused performance job.
-
-     --exit | -e 
-     	Using this command you can exit the orca console.
-
-     --clusterDetails| -cd
+     * --clusterDetails| -cd
         Using this command, you can see the cluster details like number of nodes in cluster, is cluster busy or free etc.
 
-    Slave Commands:
-     --connect | -cn
+    **Slave Commands:**
+     * --connect | -cn
        Using this command you can connect to master node. Below are the options required for this command:
 
        --masterHost | -MH       Master host to connect to.
        --masterPort | -MP       Master port to connect to.
 
-     --disconnect | -dcn
+     * --disconnect | -dcn
        Using this command you can disconnect the node from the master/cluster.
 
-     --exit | -e
+     * --exit | -e
        Using this command you can exit the orca console.
