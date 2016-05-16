@@ -209,7 +209,6 @@ USE_MULTIPLE: It means variable value can be used any number of time while filli
 USE_ONCE: It means one value of variable can be used at max once while filling the template.  
 
 **Generators**: Other than bodyParams and urlParams, orca supports random generators who generate data at runtime and can be used to fill templates. In your template you need to use @@[variable_name]@@ to use a generator. For eg you can have url http://localhost/user/@@useId@@ Orca at runtime will use userId generator to generate a value and fill urlTemplate at runtime.  
-
     Type:  
       ALPHA_NUMERIC : This generator generates alpha numeric strings based on the properties. Following
                       properties are supported currently:  
