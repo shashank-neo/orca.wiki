@@ -146,3 +146,65 @@ There are two options to use orca:
 
      * --exit | -e
        Using this command you can exit the orca console.
+
+## Dynamic Data:
+
+Orca has inbuilt support to generate dynamic request data. It uses mustache template to do it. for eg:  
+
+`{ {{#user}}"name":"{{firstName}} {{lastName}}"{{/user}},"accessToken": "{{accessToken}}" }`  
+
+As you can see there are different mustache variables in above template like: {{firstName}}, {{lastName}}, {{accessToken}}. In order to fill these variables we need data which comes from data file. Intention is to support reading data from different sources like file, streams, databases etc. Currently it only supports Json File which has following structure:
+
+```json
+{
+	"bodyParams": {
+	  "user" : {
+	     "type": "USE_MULTIPLE",
+	     "values": [{
+	       "firstName": "Shwet",
+	       "lastName": "Shashank"
+	     },
+	     {
+	       "firstName": "Shwet1",
+	       "lastName": "Shashank1"
+	     },
+	     {
+	       "firstName": "Shwet2",
+	       "lastName": "Shashank2"
+	     }]
+	  }
+	},
+	"urlParams": {
+	  "userId": {
+	    "type": "USE_ONCE",
+	    "values": [1,2,3,4,5,6,7,8,9,10,11]
+	  }
+	},
+	"generators": {
+	  "userId": {
+	    "type": "NUMERIC",
+	    "properties": {
+	      "limit": "100",
+	      "offset": "10"
+	    }
+	  },
+	  "accessToken": {
+	    "type": "ALPHA_NUMERIC",
+	    "properties": {
+	    	"length": "10"
+	    }
+	  }
+	}
+}
+```
+
+As you can see there are three different sections in the Json bodyParams, urlParams and generators. First we will talk about bodyParams and urlParams. As names suggest bodyParams are used to fill variable of request bodies, while urlParams are used to fill variable in url. For eg if you define your request body through following mustache template:
+
+`{ {{#user}}"name":"{{firstName}} {{lastName}}"{{/user}} }`
+
+At runtime orca will fill the value with one of the values of **user** variable. Similarly if you have a url like `http://localhost/user/{{userId}}` orca will fill it with one of the values of **userId** defined in urlParams. If you look at the variables defined in bodyParams and urlParams they have a type associated with them currently supported types are:  
+
+USE_MULTIPLE: It means variable value can be used any number of time while filling the template.  
+USE_ONCE: It means one value of variable can be used at max once while filling the template.  
+
+**Generators**: Other than bodyParams and urlParams, orca supports random generators who generate data at runtime and can be used to fill templates. In your template you need to use @@[variable_name]@@ to use a generator. For eg you can have url http://localhost/user/@@useId@@ Orca at runtime will use userId generator to generate a value and fill urlTemplate at runtime.
