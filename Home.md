@@ -57,7 +57,7 @@ There are two options to use orca:
        command:
 
        * --url | -U               Url to make http requests eg: http://localhost:8080/index.html.  
-       * --durationMode | -DM     You can run a job eitehr for a given number of iterations or for number of
+       * --durationMode | -DM     You can run a job either for a given number of iterations or for number of
                                 seconds, for repeat mode set false value, for duration mode set true.  
        * --repeats | -R           Number of hits you want to make during performance test.  
        * --concurrency | -C       Number of parallel connections  
@@ -105,7 +105,7 @@ There are two options to use orca:
        Using this command you can submit a performance job. Below are the options that are supported by this command:
 
        * --url | -U               Url to make http requests eg: http://localhost:8080/index.html.  
-       * --durationMode | -DM     You can run a job eitehr for a given number of iterations or for number of
+       * --durationMode | -DM     You can run a job either for a given number of iterations or for number of
                                 seconds, for repeat mode set false value, for duration mode set true.  
        * --repeats | -R           Number of hits you want to make during performance test.  
        * --concurrency | -C       Number of parallel connections  
